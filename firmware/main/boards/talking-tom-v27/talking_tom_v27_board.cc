@@ -2,6 +2,7 @@
 #include "application.h"
 #include "assets.h"
 #include "button.h"
+#include "boot_guard.h"
 #include "config.h"
 #include "display/display.h"
 #include "settings.h"
@@ -1920,6 +1921,10 @@ protected:
 
 public:
     TalkingTomV27Board() : boot_button_(BOOT_BUTTON_GPIO) {
+        BootGuard::SetHealthCheck([]() {
+            return s_ota_httpd != nullptr && TomSpiBridge::GetInstance().IsSonixLinkOk();
+        });
+        BootGuard::Init();
         InitLanAuthToken();
         InitUserQrFromNvs();
         display_ = new NoDisplay();

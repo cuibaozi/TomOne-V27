@@ -10,3 +10,6 @@ firmware/main/boards/talking-tom-v27/third_party/** linguist-vendored=true
 firmware/components/esp-wifi-connect/** linguist-vendored=true
 assets/est666/EST666.savi binary
 assets/est666/EST666-01.mot -text whitespace=cr-at-eol
+*.bin binary
+*.sfw binary
+*.apk binary

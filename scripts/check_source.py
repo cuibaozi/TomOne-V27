@@ -18,7 +18,7 @@ EXCLUDED_NAMES = {"sdkconfig", "local.properties", "production_log.csv", ".facto
                   "tom_voice_config.json", "lang_config.h", "HANDOFF_TomOne.md"}
 EXCLUDED_TYPES = {".apk", ".aab", ".bin", ".elf", ".img", ".jks", ".pem", ".key", ".keystore",
                   ".log", ".map", ".zip", ".mov", ".mp4", ".wav", ".savi", ".p12", ".pyc", ".mp3", ".mot", ".bak"}
-SCOPE = {"android", "assets", "docs", "firmware", "hardware", "scripts", "sonix", ".github"}
+SCOPE = {"android", "assets", "docs", "firmware", "hardware", "scripts", "sonix", ".github", "maintenance", "downloads"}
 
 
 AUTHOR_MEDIA = {
@@ -29,6 +29,12 @@ AUTHOR_MEDIA = {
 SONIX_BASE = Path("sonix/base/sonix_xt25f16b_backup.bin")
 SONIX_BASE_SHA256 = "f5c4bb2715be3811977e0dc63cbfe7cf1522cb34bbbd367e0e0193468bb5afd7"
 SONIX_BASE_SLOT_SHA256 = "bc59fa000ebb5218902f9fa729b307778ed2b1cb5b2b61d4c62a84a179aa6a15"
+DOWNLOAD_NAMES = (
+    "tomone_maintenance.bin", "maintenance-bootloader.bin", "maintenance-partition-table.bin",
+    "maintenance-ota-data.bin", "xiaozhi.bin", "generated_assets.bin", "tomx-ext.bin",
+    "tomx-v31-local.bin", "tomx-v31.sfw", "tomx-v31.spi.bin", "sonix-factory-restore.sfw",
+    "sonix-factory-restore.spi.bin", "TomOne-1.2.6-oss.apk",
+)
 
 
 def inventory():
@@ -47,6 +53,14 @@ def main() -> int:
         if not ok:
             errors.append(str(detail))
 
+    downloads = json.loads((ROOT / "downloads/manifest.json").read_text())["files"]
+    require(set(downloads) == set(DOWNLOAD_NAMES), "Recheck the explicit public download inventory")
+    require((ROOT / "downloads/SHA256SUMS").read_text() ==
+            "".join(f'{entry["sha256"]}  {name}\n' for name, entry in downloads.items()),
+            "Public download checksum list differs")
+    for name in DOWNLOAD_NAMES:
+        require(Path("downloads") / name in files, f"Missing public download {name}")
+
     for name in ("README.md", "README_EN.md", "LICENSE", "THIRD_PARTY_NOTICES.md",
                  "firmware/LICENSE", "firmware/components/esp-wifi-connect/LICENSE",
                  "firmware/dependencies.lock", "firmware/partitions/v2/8m.csv",
@@ -54,6 +68,12 @@ def main() -> int:
                  "docs/production.md", "docs/support.md", "docs/images/wechat-support.jpg",
                  "sonix/tom_ext_v3.c", "sonix/tom_ext.ld", "sonix/build.py",
                  "sonix/base/README.md", "sonix/base/SHA256SUMS", str(SONIX_BASE),
+                 "sonix/package_sfw.py", "scripts/install_tomone.py", "maintenance/README.md",
+                 "maintenance/main/maintenance.cc", "maintenance/main/maintenance_core.cc",
+                 "maintenance/main/maintenance_core.h", "maintenance/CMakeLists.txt",
+                 "maintenance/main/CMakeLists.txt", "maintenance/sdkconfig.defaults",
+                 "maintenance/partitions.csv", "maintenance/dependencies.lock",
+                 "downloads/README.md", "downloads/manifest.json", "downloads/SHA256SUMS",
                  "assets/effects/generate.py", "assets/effects/reference.sha256",
                  "assets/effects/external_eyes.py", "assets/video/generate.py", "assets/voice.md"):
         require(Path(name) in files, f"Missing {name}")
@@ -75,6 +95,12 @@ def main() -> int:
                     "Sonix reference base differs from the published original")
             require(hashlib.sha256(raw[0x80000:0xC0000]).hexdigest() == SONIX_BASE_SLOT_SHA256,
                     "Sonix reference base does not match the supported original slot")
+            continue
+        if item.parent == Path("downloads") and item.name in DOWNLOAD_NAMES:
+            raw = file.read_bytes()
+            entry = downloads[item.name]
+            require(len(raw) == entry["bytes"] and hashlib.sha256(raw).hexdigest() == entry["sha256"],
+                    f"Public download differs from its manifest: {item}")
             continue
         if (len(item.parts) > 1 and item.parts[0] not in SCOPE
                 or EXCLUDED_DIRS.intersection(item.parts) or item.name in EXCLUDED_NAMES

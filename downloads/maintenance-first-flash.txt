@@ -1,0 +1,7 @@
+--flash-mode dio
+--flash-size 8MB
+--flash-freq 40m
+0x1000 maintenance-bootloader.bin
+0x8000 maintenance-partition-table.bin
+0xd000 maintenance-ota-data.bin
+0x20000 tomone_maintenance.bin

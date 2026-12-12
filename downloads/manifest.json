@@ -1,0 +1,96 @@
+{
+  "release": "V27 reference installation files, 2026-12-13",
+  "target": "talking-tom-v27 / ESP32-WROVER-E 8 MiB Flash, 4 MiB PSRAM / Sonix SN73200M1N",
+  "base_sha256": "f5c4bb2715be3811977e0dc63cbfe7cf1522cb34bbbd367e0e0193468bb5afd7",
+  "validation": {
+    "original_installation": "TOMX and full application installed on one matching V27",
+    "maintenance_v2": "built; added hotspot provisioning not yet tested on physical hardware",
+    "android_apk": "built from the public source; not installed on a phone in this publication"
+  },
+  "build_environments": {
+    "maintenance": "ESP-IDF 6.1.0 / Xtensa GCC 15.2.0",
+    "full_application": "ESP-IDF 6.1.0; published source supports the documented 6.1.1 environment too",
+    "sonix_reference": "Android Clang 17.0.2; alternative Arm GNU builds may differ",
+    "android": "JDK 17 / Gradle 8.10.2 / Android SDK 35"
+  },
+  "files": {
+    "tomone_maintenance.bin": {
+      "bytes": 995632,
+      "sha256": "164e0439579877cca072341524f75f5b4127f08795bab5d1ca510d24aeb433b5",
+      "role": "ESP32 maintenance application",
+      "version": "tomone-maint-2"
+    },
+    "maintenance-bootloader.bin": {
+      "bytes": 26176,
+      "sha256": "0db95f58e1aaa7ba6e5159e23df611011d362961a56fa5230a412c01fc097392",
+      "role": "Blank standard-board ESP32 bootloader",
+      "version": "ESP-IDF 6.1.0"
+    },
+    "maintenance-partition-table.bin": {
+      "bytes": 3072,
+      "sha256": "3c58cd9a65ffd0586a5f06800fbccc8b0d34697c055a7d6dcf1fb4d47253c472",
+      "role": "Blank standard 8 MiB board partition table",
+      "version": "8m-standard"
+    },
+    "maintenance-ota-data.bin": {
+      "bytes": 8192,
+      "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
+      "role": "Blank standard-board initial OTA data",
+      "version": "8m-standard"
+    },
+    "xiaozhi.bin": {
+      "bytes": 2294432,
+      "sha256": "5907e29306434a6a2c4add0e55fe6ad5f9ee71c20ab19422b1e29897b8336471",
+      "role": "ESP32 full TomOne application",
+      "version": "TomOne v1.8.13.26-OTA"
+    },
+    "generated_assets.bin": {
+      "bytes": 686975,
+      "sha256": "d09c9367477783bad8072c9b19204a266d068339dc70b0224ff273479ab60200",
+      "role": "ESP32 wake-word resources",
+      "version": "V27 reference assets"
+    },
+    "tomx-ext.bin": {
+      "bytes": 4841,
+      "sha256": "ca564c022c7ace737df4f0184f9c170d072542023fb16f1ffebfbe7050ccc05c",
+      "role": "Standalone extension for inspection; not a full firmware image",
+      "version": "TOMX v3.1"
+    },
+    "tomx-v31-local.bin": {
+      "bytes": 2097152,
+      "sha256": "d45f63b042f8391283840577586623c617c7a2312527aa41678bc576e8a017c1",
+      "role": "Reference Sonix merged image; package before SPI installation",
+      "version": "TOMX v3.1"
+    },
+    "tomx-v31.sfw": {
+      "bytes": 335872,
+      "sha256": "9ada578e9f46065a42c83a59cfcb82e0da049543a8dec521f72ee42303bd6fd7",
+      "role": "Sonix on-disk update file; not the SPI transport format",
+      "version": "TOMX v3.1"
+    },
+    "tomx-v31.spi.bin": {
+      "bytes": 335876,
+      "sha256": "881a53991edca0c256b50221d7736503963520a2e82016f13d0f6cb0d5756aeb",
+      "role": "Sonix SPI transport for the maintenance installer",
+      "version": "TOMX v3.1"
+    },
+    "sonix-factory-restore.sfw": {
+      "bytes": 335872,
+      "sha256": "75721972de0dd8125fb700c6109cc6d18079ca747ad41eeeb25163d9e8fc7699",
+      "role": "Sonix on-disk original Slot 2 restore file",
+      "version": "V27 original reference"
+    },
+    "sonix-factory-restore.spi.bin": {
+      "bytes": 335876,
+      "sha256": "88e7841d159f97b38a8b0141195abd1c6650a9078182a17c09fcdeb950e17c07",
+      "role": "Sonix SPI transport for original Slot 2 restore",
+      "version": "V27 original reference"
+    },
+    "TomOne-1.2.6-oss.apk": {
+      "bytes": 18311939,
+      "sha256": "81fe6e18504412258fa834fd7aba06705117c684f45361994c5f5ba91d66d08b",
+      "role": "Installable community Android APK with separate application ID",
+      "version": "1.2.6-oss"
+    }
+  }
+}

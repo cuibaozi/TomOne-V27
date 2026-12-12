@@ -29,6 +29,7 @@ tom_voice_config.json
 *secrets*.json
 *token*.json
 HANDOFF*.md
+.tomone-install/
 
 # Keep private lab data, camera originals, other firmware dumps and build outputs local
 factory_reference/
@@ -43,6 +44,7 @@ tom_one_factory/
 tom_one_fw/
 *.bin
 *.img
+*.sfw
 *.elf
 *.map
 *.hex
@@ -73,8 +75,25 @@ firmware/sdkconfig.ci
 firmware/managed_components/
 firmware/main/assets/lang_config.h
 firmware/.cache/
+maintenance/sdkconfig
+maintenance/sdkconfig.old
+maintenance/managed_components/
+maintenance/.cache/
 
 # Exact exceptions for verified author media and the published Sonix reference base.
 !/assets/est666/EST666.savi
 !/assets/est666/EST666-01.mot
 !/sonix/base/sonix_xt25f16b_backup.bin
+!/downloads/tomone_maintenance.bin
+!/downloads/maintenance-bootloader.bin
+!/downloads/maintenance-partition-table.bin
+!/downloads/maintenance-ota-data.bin
+!/downloads/xiaozhi.bin
+!/downloads/generated_assets.bin
+!/downloads/tomx-ext.bin
+!/downloads/tomx-v31-local.bin
+!/downloads/tomx-v31.spi.bin
+!/downloads/tomx-v31.sfw
+!/downloads/sonix-factory-restore.spi.bin
+!/downloads/sonix-factory-restore.sfw
+!/downloads/TomOne-1.2.6-oss.apk

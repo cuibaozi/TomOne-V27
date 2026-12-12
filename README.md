@@ -2,7 +2,7 @@
 
 **一台会听、会说、会眨眼的双屏语音伙伴。** ESP32 负责联网、唤醒和对话，松翰主控负责两块屏幕、收音、声音和机械动作。用安卓伴侣可以切换表情、调节音量，或把相册里的照片和视频投到两只眼睛上。
 
-[维护版安装方案](docs/ch341a-bypass.md) · [手工制作教程](docs/production.md) · [主板对照](hardware/README.md) · [手机端](android/README.md) · [验证记录](docs/validation.md) · [微信打赏](docs/support.md) · [English](README_EN.md)
+[固件与 APK 下载](downloads/README.md) · [维护版安装方案](docs/ch341a-bypass.md) · [手工制作教程](docs/production.md) · [主板对照](hardware/README.md) · [手机端](android/README.md) · [验证记录](docs/validation.md) · [微信打赏](docs/support.md) · [English](README_EN.md)
 
 ## 推荐安装方案：先装维护版，再安装完整版（无需 CH341A）
 
@@ -12,7 +12,19 @@
 >
 > **松翰原厂底包已提供：** [参考底包与校验说明](sonix/base/README.md) · [直接下载 2 MiB 底包](https://raw.githubusercontent.com/ruhengChen/TomOne-V27/main/sonix/base/sonix_xt25f16b_backup.bin)。已确认采用同一原厂版本的设备可直接使用这份文件构建 TOMX；它是原厂镜像，需要按协议封包后安装。
 >
-> **当前交付状态：** 仓库的 `firmware/` 提供带小智的完整版源码；独立维护版及 SPI 封包、安装工具尚未公开。已有 OTA 设备通过本地临时维护版完成安装的路线已在一台 V27 上验证。查看[两个版本的分工、首次刷入条件与完整流程](docs/ch341a-bypass.md)。
+> **安装所需源码和参考文件已公开：** [维护版源码](maintenance/README.md)、[SPI 封包工具](sonix/package_sfw.py)、[安装工具](scripts/install_tomone.py)，以及[维护固件、完整版、唤醒资源、TOMX 升级与恢复包、社区 APK](downloads/README.md)。兼容设备可以使用下载文件，无需自行编译。维护版 `tomone-maint-2` 增加首次热点配网；新增配网、新板首次刷入及本次 APK 尚未实机复测，已有 OTA 路线已在一台 V27 上完成安装。
+
+### 使用下载文件开始安装
+
+[下载完整仓库 ZIP](https://github.com/ruhengChen/TomOne-V27/archive/refs/heads/main.zip) 并解压，先核对[主板和底包](downloads/README.md)，在仓库根目录打开终端。把下面的 `DEVICE_IP` 替换成自己的设备地址：
+
+```sh
+python3 scripts/install_tomone.py bootstrap --host DEVICE_IP
+python3 scripts/install_tomone.py status --host DEVICE_IP
+python3 scripts/install_tomone.py install --host DEVICE_IP
+```
+
+`bootstrap` 适用于已有兼容应用 OTA 的设备；无 OTA 时按[首次串口说明](downloads/README.md)装入维护版。维护版无网络配置时提供 `TomOne-Maint-XXXX` 热点，在 `http://192.168.4.1` 完成配网后，把电脑切回家庭网络再运行 `status` 和 `install`。安装工具先保存本机 ESP32 备份，再安装两端配套文件；[详细操作、鉴权和恢复说明](downloads/README.md)。
 
 <p align="center"><img src="docs/images/sing_starlight_silky.gif" width="512" alt="舞台模式的双屏星光灯效"></p>
 <p align="center"><sub>舞台模式 · 固件素材生成器渲染预览</sub></p>
@@ -21,10 +33,10 @@
 
 | 手里的设备 | 接下来做什么 |
 | --- | --- |
-| 已经能对话的 TomOne | [装安卓伴侣](android/README.md)，说“显示配对码”，在应用内扫描左眼。无需重刷机身。 |
+| 已经能对话的 TomOne | [下载社区 APK](downloads/TomOne-1.2.6-oss.apk)，按[配对说明](android/README.md)说“显示配对码”并在应用内扫码。无需重刷机身。 |
 | 已改装的 V27，只更新 ESP32 | 核对原机器的分区和容量，按[教程第 6 节](docs/production.md)使用应用 OTA。保留原配网、松翰和素材。 |
 | ESP32 OTA、松翰 SPI 正常，已确认底包匹配 | 使用[参考底包](sonix/base/README.md)，按[维护版安装方案](docs/ch341a-bypass.md)先装维护版，再安装 TOMX、唤醒资源和完整版。 |
-| 兼容 V27，ESP32 空白或没有 OTA | 先阅读[维护版的首次刷入条件](docs/ch341a-bypass.md)，通过串口建立安装入口；维护版准备就绪后再继续。 |
+| 兼容 V27，ESP32 空白或没有 OTA | 按[下载目录的首次刷入说明](downloads/README.md)，通过串口装入维护版，再联网安装完整版。 |
 | 只有电脑，想先看效果 | 从[原创素材](assets/README.md)开始。生成动画、编译安卓和 ESP32 均无需连接实机。 |
 
 **动手前请核对板型。** 本项目适配 V27 一体板，提供一份[原厂参考底包](sonix/base/README.md)。仅在目标机采用同一原厂版本时使用；其他版本仍需匹配的底包。可以单独编译扩展，但不能把扩展文件当成完整固件刷入。已有其他分区布局的机器请保留原布局。
@@ -33,12 +45,13 @@
 
 | 模块 | 本次公开内容 |
 | --- | --- |
+| [维护版 · tomone-maint-2](maintenance/README.md) | 不含小智的独立维护应用、首次热点配网、分区查询、备份与两端安装；提供固件和配套脚本 |
 | [ESP32 · v1.8.13.26-OTA](firmware/README.md) | V27 板级适配、小智对话、语音唤醒、双芯通信、天气、待机表盘、投屏和应用 OTA |
 | [松翰 · TOMX v3.1](sonix/README.md) | 自研 C 扩展、链接脚本、[原厂参考底包](sonix/base/README.md)及离线构建说明 |
 | [Android · 1.2.6](android/README.md) | 量产应用标识、图标及功能源码。调试构建可与正式版共存，使用独立配对数据。 |
 | [双屏与互动素材](assets/README.md) | 天气与舞台效果、[103 件生成素材](assets/effects/README.md)、[六哥原创灯牌和动作](assets/est666/README.md)、[用自己的视频制作 MV](assets/video/README.md) |
 
-这里公开量产功能对应的源码、单台手工教程和一份松翰原厂参考底包。没有随仓库提供量产工作台、工厂刷写和批量灌装工具、台账、签名文件、厂商 SDK 或整套出厂素材。下载源码后需要自行构建。不同时间构建的应用即使版本相同，文件摘要也可能不同。
+这里公开量产功能对应的源码、单台安装工具、手工教程、原厂参考底包和下载成品。量产工作台、批量灌装工具、台账、签名私钥、厂商 SDK、个人备份和自备素材仍保留在本地。自行构建的应用即使版本相同，文件摘要也可能不同；安装时按[下载清单](downloads/manifest.json)核对配套文件。
 
 ## 双屏天气预览
 

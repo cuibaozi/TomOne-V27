@@ -14,7 +14,9 @@ The root MIT license covers original TomOne V27 contributions that the project c
 
 天气、星光双屏数据及预览由[本项目脚本](assets/README.md)生成。板级信号图按源码绘制。[互动素材生成器](assets/effects/README.md)使用本机依赖，未打包外部字体或媒体编码器。
 
-[松翰端](sonix/README.md)包含自研扩展源码、离线构建逻辑，以及单独列出的 [V27 原厂参考底包](sonix/base/README.md)。该 2 MiB 文件来自项目维护者保存的 XT25F16B 原始备份，按原字节提供用于匹配版本的构建与核对。它含原厂程序和数据，不属于本项目原创代码的 MIT 授权范围，提供文件不改变第三方内容的许可。仓库未收录厂商 SDK、TOMX 合并成品、其他个人设备备份或完整量产素材包。
+[松翰端](sonix/README.md)包含自研扩展源码、离线构建与封包逻辑，以及单独列出的 [V27 原厂参考底包](sonix/base/README.md)和[基于该底包的 TOMX 合并镜像、升级与恢复包](downloads/README.md)。原始 2 MiB 文件来自项目维护者保存的 XT25F16B 备份，按原字节提供用于匹配版本的构建与核对。原厂程序和数据不属于本项目原创代码的 MIT 授权范围，提供文件不改变第三方内容的许可。厂商 SDK、其他个人设备备份和自备媒体不随仓库提供。
+
+[维护版与完整版下载](downloads/README.md)包含 ESP-IDF 及其依赖的构建产物，[ESP-IDF 许可](downloads/licenses/ESP-IDF-LICENSE.txt)随附。维护版复用上述配网组件，不包含唤醒模型；完整版资源包含 ESP-SR 模型，保留[ESPRESSIF ESP-SR 许可](downloads/licenses/ESPRESSIF-ESP-SR-LICENSE.txt)，适用于该许可限定的 Espressif 产品。社区 Android APK 使用[安卓说明](android/README.md)列出的依赖，Apache-2.0 正文随 ESP-IDF 许可文件提供，CameraX 所含 libyuv 的[BSD 许可](downloads/licenses/libyuv-LICENSE.txt)另附。签名私钥不包含在公开文件中。
 
 [支持作者](docs/support.md)使用作者提供的微信收款图，仅用于自愿打赏。该图片、其中的头像、品牌标识和收款标识不属于代码的 MIT 授权范围。
 
