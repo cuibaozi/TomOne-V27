@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.TomOneCompanion" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">#090B14</item>
+        <item name="android:navigationBarColor">#0D1020</item>
+        <item name="android:windowBackground">#090B14</item>
+    </style>
+</resources>

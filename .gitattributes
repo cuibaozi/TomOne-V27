@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.ogg binary
+*.gif binary
+*.png binary
+*.jpg binary
+*.svg text
+firmware/main/boards/talking-tom-v27/tom_weather_sprites.h linguist-generated=true
+firmware/main/boards/talking-tom-v27/tom_sing_jpegs.h linguist-generated=true
+firmware/main/boards/talking-tom-v27/third_party/** linguist-vendored=true
+firmware/components/esp-wifi-connect/** linguist-vendored=true

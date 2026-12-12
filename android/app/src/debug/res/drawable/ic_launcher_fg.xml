@@ -1,0 +1,15 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Independent twin-panel symbol for the community build. -->
+    <path
+        android:fillColor="#50E3F2"
+        android:pathData="M35,39H51V69H35Q26,69 26,60V48Q26,39 35,39Z" />
+    <path
+        android:fillColor="#C0A2FF"
+        android:pathData="M57,39H73Q82,39 82,48V60Q82,69 73,69H57Z" />
+    <path android:fillColor="#161839"
+        android:pathData="M40,46A4,4 0,0 1,44 50V58A4,4 0,0 1,36 58V50A4,4 0,0 1,40 46ZM68,46A4,4 0,0 1,72 50V58A4,4 0,0 1,64 58V50A4,4 0,0 1,68 46Z" />
+</vector>

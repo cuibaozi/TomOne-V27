@@ -1,0 +1,29 @@
+# Third-party notices · 组件与素材来源
+
+The root MIT license covers original TomOne V27 contributions that the project can license. Existing notices and licenses remain in force for their respective components. No permission to redistribute a third-party product, firmware image, trademark, voice model or character is implied.
+
+## 随仓库提供
+
+| 组件 | 来源与范围 | 许可记录 |
+| --- | --- | --- |
+| 小智 ESP32 | 基于 [78/xiaozhi-esp32](https://github.com/78/xiaozhi-esp32/tree/64fce182127080bcb7854c13206dc37a60ccd217) 的本地开发分支。精简为 V27 板型，包含定制的应用、音频、控制和配置代码 | [上游 MIT 原文](firmware/LICENSE) |
+| 配网组件 | [78/esp-wifi-connect](https://github.com/78/esp-wifi-connect/tree/2b7f8926f3e357a5a52ad5cc95f39669710d63c7) 4.0.0，保留项目的本地适配 | [组件 MIT 原文](firmware/components/esp-wifi-connect/LICENSE) |
+| QR Code generator | [Project Nayuki](https://www.nayuki.io/page/qr-code-generator-library) 的 C 实现 | MIT，见 [qrcodegen.c](firmware/main/boards/talking-tom-v27/third_party/qrcodegen/qrcodegen.c) 与 [qrcodegen.h](firmware/main/boards/talking-tom-v27/third_party/qrcodegen/qrcodegen.h) 文件头 |
+| gifdec | 小智显示组件所含 GIF 解码器 | [随附声明](firmware/main/display/lvgl_display/gif/LICENSE.txt) |
+| 配网及系统提示音 | `firmware/main/assets/` 内通用、简体中文和英文共 37 个 OGG 文件，已逐个与上述小智基线提交的文件核对 | 随小智源码树保留上游许可，未引入玩具原厂音效或角色配音 |
+
+天气、星光双屏数据及预览由[本项目脚本](assets/README.md)生成。板级信号图按源码绘制。[互动素材生成器](assets/effects/README.md)使用本机依赖，未打包外部字体或媒体编码器。
+
+[松翰端](sonix/README.md)包含自研扩展源码和离线构建逻辑。仓库未收录原厂存储镜像、厂商 SDK、合成后的完整固件或完整量产素材。构建所需的原厂底包须由使用者自行准备。
+
+[支持作者](docs/support.md)使用作者提供的微信收款图，仅用于自愿打赏。该图片、其中的头像、品牌标识和收款标识不属于代码的 MIT 授权范围。
+
+## 构建时取得的依赖
+
+- ESP-IDF、ESP-SR、语音模型、字体、LVGL 和其他组件由构建环境提供或解析。[组件清单](firmware/main/idf_component.yml)与[锁文件](firmware/dependencies.lock)记录依赖来源。此仓库不打包下载缓存。再分发构建产物前须单独核对所用组件、字体和模型的许可范围。
+- Android 构建需要 JDK、Gradle、Android SDK、AndroidX、CameraX、Kotlin、ZXing 等。参阅[版本、直接依赖和许可摘要](android/README.md)，并在发布 APK 前复核传递依赖与原生库声明。
+- 像素生成脚本使用 [NumPy](https://numpy.org/doc/stable/license.html) 和 [Pillow](https://pillow.readthedocs.io/en/stable/about.html#license)。本仓库未内置这两个软件包。
+
+## 外部服务
+
+小智服务、语音模型提供方、IP 定位服务和 [Open-Meteo](https://open-meteo.com/) 各自有使用条款。服务使用权不随代码许可一并授予。部署或展示天气数据时请核对相应的数据来源、署名和使用条件。查看[网络与个人信息](docs/privacy.md)。

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 684" width="1060" height="684"
+     role="img" aria-labelledby="title description">
+  <title id="title">TomOne V27 板内 SPI3 信号方向</title>
+  <desc id="description">松翰主机向 ESP32 从机发送 MOSI、时钟和片选，分别对应 GPIO23、18 和 5。ESP32 通过 GPIO19 发送 MISO，通过 GPIO4 发送低有效握手信号。图中 GPIO 均为 ESP32 固件定义，不代表实物焊点。GPIO0 单独用作启动按键。</desc>
+  <defs>
+    <marker id="right" viewBox="0 0 12 12" markerWidth="4" markerHeight="4" refX="11" refY="6" orient="auto">
+      <path d="M0 0 L12 6 L0 12Z" fill="#07695c"/>
+    </marker>
+    <marker id="left" viewBox="0 0 12 12" markerWidth="4" markerHeight="4" refX="11" refY="6" orient="auto">
+      <path d="M0 0 L12 6 L0 12Z" fill="#3156b1"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; fill: #172946; }
+      .caption { font-size: 17px; fill: #506179; }
+      .chip { font-size: 25px; font-weight: bold; }
+      .label { font-size: 19px; font-weight: bold; }
+      .signal { font: bold 19px Menlo, Consolas, monospace; }
+      .host { fill: #07695c; }
+      .device { fill: #3156b1; }
+    </style>
+  </defs>
+  <rect width="1060" height="684" rx="22" fill="#f4f7fb"/>
+  <text x="42" y="49" font-size="18" font-weight="bold" letter-spacing="3" fill="#3156b1">TOMONE   /   V27</text>
+  <text x="42" y="94" font-size="34" font-weight="bold">板内 SPI 信号方向</text>
+  <text x="1018" y="91" text-anchor="end" class="caption">SPI3 · Mode 0   /   固件定义</text>
+  <rect x="42" y="128" width="976" height="420" rx="16" fill="white" stroke="#c7d2e1"/>
+  <path d="M58 128H1002Q1018 128 1018 144V212H42V144Q42 128 58 128Z" fill="#e5edf7"/>
+  <g text-anchor="middle">
+    <text x="173" y="165" class="chip">松翰 Sonix</text>
+    <text x="173" y="192" class="caption">主机 · 提供时钟</text>
+    <text x="530" y="178" class="caption">箭头表示信号方向</text>
+    <text x="887" y="165" class="chip">ESP32</text>
+    <text x="887" y="192" class="caption">从机 · GPIO 编号</text>
+  </g>
+  <path d="M70 279H990 M70 346H990 M70 413H990 M70 480H990" stroke="#e6ebf2"/>
+  <g text-anchor="middle">
+    <g class="label">
+      <text x="173" y="252">数据输出</text>
+      <text x="173" y="319">数据输入</text>
+      <text x="173" y="386">时钟输出</text>
+      <text x="173" y="453">片选输出</text>
+      <text x="173" y="520">握手输入</text>
+    </g>
+    <g class="signal">
+      <text x="887" y="252">GPIO23</text>
+      <text x="887" y="319">GPIO19</text>
+      <text x="887" y="386">GPIO18</text>
+      <text x="887" y="453">GPIO5</text>
+      <text x="887" y="520">GPIO4</text>
+      <text x="530" y="242" class="host">MOSI</text>
+      <text x="530" y="309" class="device">MISO</text>
+      <text x="530" y="376" class="host">SCLK</text>
+      <text x="530" y="443" class="host">CS</text>
+      <text x="530" y="510" class="device">HANDSHAKE</text>
+    </g>
+  </g>
+  <g stroke-width="4" fill="none" stroke-linecap="round">
+    <g stroke="#07695c" marker-end="url(#right)">
+      <path d="M295 255H765"/>
+      <path d="M295 389H765"/>
+      <path d="M295 456H765"/>
+    </g>
+    <g stroke="#3156b1" marker-end="url(#left)">
+      <path d="M765 322H295"/>
+      <path d="M765 523H295"/>
+    </g>
+  </g>
+  <text x="42" y="591" class="label">GPIO4 握手低电平有效，空闲时为高。GPIO0 用作启动按键，独立于这五路信号。</text>
+  <rect x="42" y="614" width="976" height="46" rx="8" fill="#ffeed4"/>
+  <text x="63" y="644" font-size="18" font-weight="bold" fill="#714414">仅供对照固件。焊点、连接器脚序和电平须按实际板卡确认，不能据此直接接线。</text>
+</svg>

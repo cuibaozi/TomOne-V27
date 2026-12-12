@@ -1,0 +1,54 @@
+name: V27 source checks
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -B scripts/check_source.py
+  esp32:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: espressif/esp-idf-ci-action@v1
+        with:
+          esp_idf_version: v6.1.1
+          target: esp32
+          path: firmware
+          command: idf.py build
+      - name: Verify output sizes
+        run: |
+          test -s firmware/build/xiaozhi.bin
+          test -s firmware/build/generated_assets.bin
+          test "$(wc -c < firmware/build/xiaozhi.bin)" -le 3080192
+          test "$(wc -c < firmware/build/generated_assets.bin)" -le 2097152
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+          cache-disabled: true
+      - run: sdkmanager 'platforms;android-35' 'build-tools;34.0.0' 'build-tools;35.0.0'
+      - run: gradle --no-daemon :app:assembleDebug :app:assembleRelease
+        working-directory: android
