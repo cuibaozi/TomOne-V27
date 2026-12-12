@@ -18,6 +18,12 @@ The root MIT license covers original TomOne V27 contributions that the project c
 
 [支持作者](docs/support.md)使用作者提供的微信收款图，仅用于自愿打赏。该图片、其中的头像、品牌标识和收款标识不属于代码的 MIT 授权范围。
 
+## 互动素材的来源
+
+- [六哥专属彩蛋](assets/est666/README.md)中的 `EST666.savi` 和 `EST666-01.mot` 为项目作者提供的原创灯牌与动作原件。公开成品与可复现的生成脚本分开标注。
+- [可选眼球贴图渲染器](assets/effects/external_eyes.py)使用本机准备的图案。量产参考贴图来自 Adafruit Industries 的 [M4_Eyes](https://github.com/adafruit/Adafruit_Learning_System_Guides/tree/0a88559d70666618b061346cfd69b7498d74031c/M4_Eyes/eyes)，参见[上游说明](https://github.com/adafruit/Adafruit_Learning_System_Guides/blob/main/M4_Eyes/README.md)和[仓库许可](https://github.com/adafruit/Adafruit_Learning_System_Guides/blob/main/LICENSE)。本仓库未打包上游 BMP 文件。
+- 视频转换与语音处理由本人在本地准备输入。请遵循所用图片、音轨、视频、字体和语音服务的适用条件。项目使用系统安装的 [FFmpeg](https://ffmpeg.org/)，未随源码分发可执行文件。
+
 ## 构建时取得的依赖
 
 - ESP-IDF、ESP-SR、语音模型、字体、LVGL 和其他组件由构建环境提供或解析。[组件清单](firmware/main/idf_component.yml)与[锁文件](firmware/dependencies.lock)记录依赖来源。此仓库不打包下载缓存。再分发构建产物前须单独核对所用组件、字体和模型的许可范围。

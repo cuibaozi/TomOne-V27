@@ -321,7 +321,50 @@ def make_demo_frames(demo: str) -> tuple[list[Image.Image], int]:
     raise ValueError(f"未知 demo: {demo}")
 
 
+def rotating_iris() -> tuple[str, bytes]:
+    """双眼的三勾玉图形沿相反方向旋转。"""
+    frames = []
+    n = 24
+    for i in range(n):
+        ang0 = i / n * 2.0 * math.pi
+        pulse = 0.5 + 0.5 * math.sin(ang0 * 2)
+        img = Image.new("RGB", (FRAME_W, FRAME_H), (12, 0, 2))
+        d = ImageDraw.Draw(img)
+        for eye_i, cx in enumerate((64, 192)):
+            cy = 64
+            rot = ang0 if eye_i == 0 else -ang0
+            # 外圈暗红光晕
+            for r, col in [(58, (70, 0, 5)), (53, (145, 5, 10)), (48, (215, 14, 18)), (40, (235, 28, 22))]:
+                d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=col)
+            # 黑色眼眶与勾玉轨道环
+            d.ellipse((cx - 50, cy - 50, cx + 50, cy + 50), outline=(15, 0, 0), width=4)
+            d.ellipse((cx - 28, cy - 28, cx + 28, cy + 28), outline=(10, 0, 0), width=3)
+            # 3 颗经典勾玉（圆头 + 弯尾）
+            for k in range(3):
+                a = rot + k * (2.0 * math.pi / 3.0)
+                tx = cx + 28 * math.cos(a)
+                ty = cy + 28 * math.sin(a)
+                d.ellipse((tx - 7, ty - 7, tx + 7, ty + 7), fill=(8, 0, 0))
+                # 勾玉尾巴沿切线弯曲
+                ta1 = a + 0.32
+                ta2 = a + 0.58
+                pts = [
+                    (tx + 5 * math.cos(a + 1.5), ty + 5 * math.sin(a + 1.5)),
+                    (cx + 31 * math.cos(ta1), cy + 31 * math.sin(ta1)),
+                    (cx + 26 * math.cos(ta2), cy + 26 * math.sin(ta2)),
+                    (tx - 4 * math.cos(a + 1.5), ty - 4 * math.sin(a + 1.5)),
+                ]
+                d.polygon(pts, fill=(8, 0, 0))
+            # 中心黑瞳孔 + 高光
+            pr = int(11 + 2 * pulse)
+            d.ellipse((cx - pr, cy - pr, cx + pr, cy + pr), fill=(5, 0, 0))
+            d.ellipse((cx - 18, cy - 22, cx - 8, cy - 12), fill=(255, 190, 190))
+        frames.append(img)
+    return save_savi("SHARINGAN", frames, fps=15, quality=76)
+
+
 def render():
+    yield rotating_iris()
     for fn in (build_fx_breath, build_fx_heart, build_fx_party, build_fx_sleep, build_fx_night):
         yield fn()
     for name in ("cyber_love", "neon_cat", "hello_tom"):

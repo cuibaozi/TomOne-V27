@@ -8,3 +8,5 @@ firmware/main/boards/talking-tom-v27/tom_weather_sprites.h linguist-generated=tr
 firmware/main/boards/talking-tom-v27/tom_sing_jpegs.h linguist-generated=true
 firmware/main/boards/talking-tom-v27/third_party/** linguist-vendored=true
 firmware/components/esp-wifi-connect/** linguist-vendored=true
+assets/est666/EST666.savi binary
+assets/est666/EST666-01.mot -text whitespace=cr-at-eol

@@ -73,3 +73,7 @@ firmware/sdkconfig.ci
 firmware/managed_components/
 firmware/main/assets/lang_config.h
 firmware/.cache/
+
+# Only these two original, verified pieces are versioned.
+!/assets/est666/EST666.savi
+!/assets/est666/EST666-01.mot

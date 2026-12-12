@@ -221,7 +221,7 @@ def render_eyeball_frame(
     iris_spin: float = 0.0,           # 虹膜自旋偏移 (0..1)
     caustic_color: tuple[float, float, float] = (0.35, 0.95, 0.55),
     caustic_strength: float = 0.42,
-    catchlight_style: str = "window", # "window" | "sharp"
+    catchlight_style: str = "window", # "window" | "sharp" | "dewy"
     lid_color: tuple[float, float, float] = (0.02, 0.02, 0.025),
     lid_rest_top: float = 0.86,       # 睁眼时上眼睑位置 (1.0=完全看不到眼睑)
     lid_rest_bot: float = -0.92,      # 睁眼时下眼睑位置
@@ -332,7 +332,22 @@ def render_eyeball_frame(
     gy = GRID.y - pitch * 0.08
     spec = np.zeros((SS, SS), dtype=np.float32)
 
-    if catchlight_style == "sharp":
+    if catchlight_style == "dewy":
+        # 柔和大窗光 + 右下圆润副高光 + 极细下缘泪光弧
+        wx, wy = (gx + 0.27) / 0.21, (gy - 0.27) / 0.17
+        # 弧形柔和窗格
+        d_win = np.sqrt((wx + 0.18 * wy * wy) ** 2 + wy * wy)
+        spec += (1.0 - smoothstep(0.68, 1.05, d_win)) * 0.96
+        # 左下小亮点
+        d_s2 = np.hypot((gx + 0.34) / 0.085, (gy - 0.02) / 0.085)
+        spec += (1.0 - smoothstep(0.55, 1.0, d_s2)) * 0.75
+        # 右下水润反光点
+        d_s3 = np.hypot((gx - 0.28) / 0.10, (gy + 0.26) / 0.08)
+        spec += (1.0 - smoothstep(0.45, 1.0, d_s3)) * 0.62
+        # 下眼睑缘水汪汪泪光带
+        tear = np.exp(-((ey - (arch_bot + 0.07)) / 0.045) ** 2) * (1.0 - smoothstep(0.35, 0.85, np.abs(ex)))
+        spec += tear * 0.26
+    elif catchlight_style == "sharp":
         # 爬虫/机械冷峻锐利窗光
         d1 = np.hypot((gx + 0.26) / 0.14, (gy - 0.30) / 0.09)
         spec += (1.0 - smoothstep(0.55, 0.95, d1)) * 0.92
@@ -596,6 +611,17 @@ TRACK_CURIOUS_CAT = [
 ]
 
 
+TRACK_DEWY = [
+    (0.00,  0.00,  0.06, 0.78),  # 水汪汪正视卖萌
+    (1.10,  0.00,  0.08, 0.88),  # 瞳孔放大到极致（楚楚可怜）
+    (1.75, -0.22,  0.15, 0.82),  # 乖巧歪眼看左上
+    (2.65,  0.22,  0.14, 0.84),  # 乖巧看右上
+    (3.55,  0.00,  0.08, 0.92),  # 再次正视闪闪发光
+    (4.70,  0.00, -0.04, 0.80),  # 轻轻害羞低眸
+    (5.45,  0.00,  0.06, 0.78),  # 回正
+    (6.00,  0.00,  0.06, 0.78),
+]
+
 TRACK_CYBER_SCAN = [
     (0.00,  0.00,  0.00, 0.58),  # 居中待机
     (0.85,  0.00,  0.00, 0.18),  # 光圈猛缩对焦！
@@ -649,7 +675,16 @@ def render():
         fiber_tint=(0.72, 0.94, 1.00),
         seed=53,
     )
+    dewy_iris = build_procedural_cat_iris(
+        inner_rgb=(0.48, 0.98, 0.68),   # 清澈薄荷绿
+        mid_rgb=(0.12, 0.78, 0.48),     # 鲜润绿宝石
+        outer_rgb=(0.04, 0.40, 0.38),   # 青翠边缘
+        limbal_rgb=(0.02, 0.14, 0.16),
+        fiber_tint=(0.85, 1.00, 0.88),
+        seed=88,
+    )
     cat_sclera = build_cat_sclera()
+    white_sclera = build_cat_sclera(tint=(0.98, 0.98, 0.97), back_tint=(0.68, 0.72, 0.76))
 
     # 1. REAL_CAT_GREEN — 写实翡翠绿真猫眼
     def f_cat_green(i, t):
@@ -700,7 +735,20 @@ def render():
         )
         return to_pil_pair(l, r)
 
-    # 9. CYBER_IRIS — 硬核赛博 8 叶金属机械光圈义眼
+    # 水润萌眼。PIXAR_CAT 是机身已有的素材文件名，虹膜和眼白均由本地算法生成。
+    def f_dewy(i, t):
+        yaw, pitch, pup = eval_saccade_track(t, TRACK_DEWY)
+        blk = eval_blink(t, [2.25, 4.85])
+        opts = dict(
+            iris_angle_rad=0.92, pupil_min_ratio=0.38, pupil_max_ratio=0.58,
+            caustic_color=(0.45, 1.0, 0.78), caustic_strength=0.60, catchlight_style="dewy",
+            lid_rest_top=0.92, lid_rest_bot=-0.94, iris_gain=1.18,
+        )
+        left = render_eyeball_frame(dewy_iris, white_sclera, yaw + 0.05, pitch, pup, blk, False, **opts)
+        right = render_eyeball_frame(dewy_iris, white_sclera, yaw - 0.05, pitch, pup, blk, True, **opts)
+        return to_pil_pair(left, right)
+
+    # 5. CYBER_IRIS — 硬核赛博 8 叶金属机械光圈义眼
     def f_cyber_iris(i, t):
         yaw, pitch, ap = eval_saccade_track(t, TRACK_CYBER_SCAN)
         blk = eval_blink(t, [3.25])
@@ -710,6 +758,7 @@ def render():
         return to_pil_pair(l, r)
 
     for name, fn in (("REAL_CAT_GREEN", f_cat_green), ("REAL_CAT_AMBER", f_cat_amber),
-                     ("REAL_CAT_ODD", f_cat_odd), ("CYBER_IRIS", f_cyber_iris)):
+                     ("REAL_CAT_ODD", f_cat_odd), ("CYBER_IRIS", f_cyber_iris),
+                     ("PIXAR_CAT", f_dewy)):
         frames = [fn(i, i / fps) for i in range(int(fps * duration_s))]
         yield save_savi(name, frames, fps, quality=82)

@@ -21,6 +21,12 @@ EXCLUDED_TYPES = {".apk", ".aab", ".bin", ".elf", ".img", ".jks", ".pem", ".key"
 SCOPE = {"android", "assets", "docs", "firmware", "hardware", "scripts", "sonix", ".github"}
 
 
+AUTHOR_MEDIA = {
+    Path("assets/est666/EST666.savi"): "4678e11bf94d24f6055b3d4ac5bc0dd5d3950aedc454c50d35d7a02211d2369e",
+    Path("assets/est666/EST666-01.mot"): "083645901eca2bbb9bca7fd0f51256c791245075179d53ee8bc87358d33b6a8d",
+}
+
+
 def inventory():
     if (ROOT / ".git").exists():
         data = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT)
@@ -43,12 +49,19 @@ def main() -> int:
                  "firmware/sdkconfig.defaults", "android/app/build.gradle.kts",
                  "docs/production.md", "docs/support.md", "docs/images/wechat-support.jpg",
                  "sonix/tom_ext_v3.c", "sonix/tom_ext.ld", "sonix/build.py",
-                 "assets/effects/generate.py", "assets/effects/reference.sha256"):
+                 "assets/effects/generate.py", "assets/effects/reference.sha256",
+                 "assets/effects/external_eyes.py", "assets/video/generate.py", "assets/voice.md"):
         require(Path(name) in files, f"Missing {name}")
+    for item in AUTHOR_MEDIA:
+        require(item in files, f"Missing author artwork {item}")
     for item in sorted(files):
         file = ROOT / item
         if not file.is_file() or file.is_symlink() or ROOT not in file.resolve().parents:
             errors.append(f"Invalid source entry {item}")
+            continue
+        if item in AUTHOR_MEDIA:
+            require(hashlib.sha256(file.read_bytes()).hexdigest() == AUTHOR_MEDIA[item],
+                    f"Check the original EST666 asset {item}")
             continue
         if (len(item.parts) > 1 and item.parts[0] not in SCOPE
                 or EXCLUDED_DIRS.intersection(item.parts) or item.name in EXCLUDED_NAMES
@@ -96,7 +109,7 @@ def main() -> int:
     require('applicationId = "com.tomone.companion"' in android, "Android production ID mismatch")
     require('applicationIdSuffix = ".oss"' in android, "Missing independent Android debug ID")
     rows = (ROOT / "assets/effects/reference.sha256").read_text().splitlines()
-    require(len(rows) == 101 and len({row.split()[-1] for row in rows if row.strip()}) == 101,
+    require(len(rows) == 103 and len({row.split()[-1] for row in rows if row.strip()}) == 103,
             "Recheck the number of published media recipes")
     for item in files:
         require(not item.name.startswith(("tom_factory", "flash_xt25", "production_manifest")),

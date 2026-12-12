@@ -25,7 +25,7 @@
 | [ESP32 · v1.8.13.26-OTA](firmware/README.md) | V27 板级适配、小智对话、语音唤醒、双芯通信、天气、待机表盘、投屏和应用 OTA |
 | [松翰 · TOMX v3.1](sonix/README.md) | 自研 C 扩展、链接脚本、基于本机备份的离线构建说明 |
 | [Android · 1.2.6](android/README.md) | 量产应用标识、图标及功能源码。调试构建可与正式版共存，使用独立配对数据。 |
-| [双屏与互动素材](assets/README.md) | 天气与舞台效果、[101 件原创素材的生成脚本和校验值](assets/effects/README.md) |
+| [双屏与互动素材](assets/README.md) | 天气与舞台效果、[103 件生成素材](assets/effects/README.md)、[六哥原创灯牌和动作](assets/est666/README.md)、[用自己的视频制作 MV](assets/video/README.md) |
 
 这里公开量产功能对应的源码及单台手工教程。没有随仓库提供量产工作台、工厂刷写和批量灌装工具、台账、签名文件、原厂镜像、厂商 SDK 或整套出厂素材。下载源码后需要自行构建。不同时间构建的应用即使版本相同，文件摘要也可能不同。
 
