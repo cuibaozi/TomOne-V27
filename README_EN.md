@@ -1,5 +1,7 @@
 # TomOne V27
 
+> ⭐ **If TomOne has helped you, please consider giving it a [Star](https://github.com/ruhengChen/TomOne-V27) at the top right!** The source code, firmware and guides are shared at no cost, with ongoing time spent on development, testing and documentation. Your Star encourages this work and helps more people discover the project. Thank you for supporting TomOne.
+
 [中文首页](README.md) · [Firmware and APK downloads](downloads/README.md) · [Illustrated board guide](hardware/README.md) · [Manual setup in Chinese](docs/production.md) · [Support the author](docs/support.md)
 
 TomOne brings voice conversations, animated eyes and moving ears and mouth to a compatible V27 board. The ESP32 handles speech and networking. The second controller drives the displays, audio and motors. Android can pair locally and cast photos or videos to the two displays.

@@ -1,5 +1,7 @@
 # TomOne V27
 
+> ⭐ **如果 TomOne 帮到了你，欢迎点亮右上角的 [Star](https://github.com/ruhengChen/TomOne-V27)！** 源码、固件和教程免费分享，背后是持续的开发、调试和整理。你的一颗 Star，是对这份投入的鼓励，也能让更多人发现这个项目。谢谢你支持这份免费分享。
+
 **一台会听、会说、会眨眼的双屏语音伙伴。** ESP32 负责联网、唤醒和对话，松翰主控负责两块屏幕、收音、声音和机械动作。用安卓伴侣可以切换表情、调节音量，或把相册里的照片和视频投到两只眼睛上。
 
 [固件与 APK 下载](downloads/README.md) · [维护版安装方案](docs/ch341a-bypass.md) · [手工制作教程](docs/production.md) · [主板对照](hardware/README.md) · [手机端](android/README.md) · [验证记录](docs/validation.md) · [微信打赏](docs/support.md) · [English](README_EN.md)
