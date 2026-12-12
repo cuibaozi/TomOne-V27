@@ -1,12 +1,14 @@
-# TomOne V27
+# TomOne V27 · 免编程夹安装
 
-> ⭐ **如果 TomOne 帮到了你，欢迎点亮右上角的 [Star](https://github.com/ruhengChen/TomOne-V27)！** 源码、固件和教程免费分享，背后是持续的开发、调试和整理。你的一颗 Star，是对这份投入的鼓励，也能让更多人发现这个项目。谢谢你支持这份免费分享。
+> **免编程夹 · 无需 CH341A。** 利用板载 ESP32 和板内 SPI，先装维护版，再安装 TOMX、唤醒资源和完整版。[下载文件与安装步骤](downloads/README.md)。
+>
+> 适用于底包匹配、松翰正常运行的兼容 V27。维护版首次装入使用已有 OTA 入口，或 ESP32 串口。
 
 **一台会听、会说、会眨眼的双屏语音伙伴。** ESP32 负责联网、唤醒和对话，松翰主控负责两块屏幕、收音、声音和机械动作。用安卓伴侣可以切换表情、调节音量，或把相册里的照片和视频投到两只眼睛上。
 
 [固件与 APK 下载](downloads/README.md) · [维护版安装方案](docs/ch341a-bypass.md) · [手工制作教程](docs/production.md) · [主板对照](hardware/README.md) · [手机端](android/README.md) · [验证记录](docs/validation.md) · [微信打赏](docs/support.md) · [English](README_EN.md)
 
-## 推荐安装方案：先装维护版，再安装完整版（无需 CH341A）
+## 免编程夹安装方案：先装维护版，再安装完整版
 
 > **先给 ESP32 装不含小智的维护版，再通过维护版安装松翰 TOMX、唤醒资源和 TomOne 完整版。** 维护阶段只负责联网和安装，局域网 OTA 不需要先激活小智账号。松翰升级走板内 SPI 和原厂更新器，继续使用原麦、原喇叭和板载 ESP32。
 >
@@ -68,5 +70,7 @@ python3 scripts/install_tomone.py install --host DEVICE_IP
 本项目是独立改造项目，与原设备厂商及相关角色权利人无隶属关系。感谢 [小智 ESP32](https://github.com/78/xiaozhi-esp32) 和其他上游项目。原创代码采用 [MIT 许可](LICENSE)，其余组件及图片请查看[第三方说明](THIRD_PARTY_NOTICES.md)。
 
 ## 支持作者
+
+> ⭐ **如果 TomOne 帮到了你，欢迎点亮右上角的 [Star](https://github.com/ruhengChen/TomOne-V27)！** 源码、固件和教程免费分享，背后是持续的开发、调试和整理。你的一颗 Star，是对这份投入的鼓励，也能让更多人发现这个项目。谢谢你支持这份免费分享。
 
 如果这份教程帮你把第一台猫做了起来，欢迎分享体验、提交改进，或[用微信请作者喝杯咖啡](docs/support.md)。打赏完全自愿，源码和教程免费开放。

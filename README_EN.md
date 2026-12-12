@@ -1,12 +1,14 @@
-# TomOne V27
+# TomOne V27 · No Flash Clip Required
 
-> ⭐ **If TomOne has helped you, please consider giving it a [Star](https://github.com/ruhengChen/TomOne-V27) at the top right!** The source code, firmware and guides are shared at no cost, with ongoing time spent on development, testing and documentation. Your Star encourages this work and helps more people discover the project. Thank you for supporting TomOne.
+> **Install without a flash clip or CH341A.** Use the onboard ESP32 and internal SPI link: install maintenance firmware first, then TOMX, wake-word assets and the full application. See the [downloads and installation steps](downloads/README.md).
+>
+> This requires a compatible V27 with a matching original base and working Sonix firmware. The initial maintenance installation uses an existing OTA endpoint or ESP32 serial flashing.
 
 [中文首页](README.md) · [Firmware and APK downloads](downloads/README.md) · [Illustrated board guide](hardware/README.md) · [Manual setup in Chinese](docs/production.md) · [Support the author](docs/support.md)
 
 TomOne brings voice conversations, animated eyes and moving ears and mouth to a compatible V27 board. The ESP32 handles speech and networking. The second controller drives the displays, audio and motors. Android can pair locally and cast photos or videos to the two displays.
 
-## Recommended setup: maintenance firmware first, then the full version
+## Install without a flash clip: maintenance firmware first, then the full version
 
 **Install ESP32 maintenance firmware without Xiaozhi first, then use it to install TOMX, wake-word assets and the full TomOne application.** Local OTA does not require a Xiaozhi account or cloud activation. The Sonix update uses the internal SPI link and original updater, keeping the onboard ESP32, microphone and speaker without a CH341A.
 
@@ -29,5 +31,7 @@ From the extracted repository root, replace `DEVICE_IP` with your device address
 - [Artwork](assets/README.md) · Generate 103 effects locally, download the two [original EST666 files](assets/est666/README.md), or use your own textures, video and speech for 11 more files.
 
 Read [hardware requirements](hardware/README.md), [validation notes](docs/validation.md) and [privacy information](docs/privacy.md) before using the software. Original Sonix content and compiled third-party components retain their own licenses; see [third-party notices](THIRD_PARTY_NOTICES.md). Batch manufacturing utilities, private device records, personal firmware backups, signing keys, proprietary SDKs and self-supplied media are excluded. This independent project is unaffiliated with the original manufacturer or character rights holders.
+
+> ⭐ **If TomOne has helped you, please consider giving it a [Star](https://github.com/ruhengChen/TomOne-V27) at the top right!** The source code, firmware and guides are shared at no cost, with ongoing time spent on development, testing and documentation. Your Star encourages this work and helps more people discover the project. Thank you for supporting TomOne.
 
 [MIT for original code](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Contributing](CONTRIBUTING.md)

@@ -1,4 +1,4 @@
-# 安装方案：先装维护版，再安装 TomOne 完整版（无需 CH341A）
+# 免编程夹安装：先装维护版，再安装 TomOne 完整版
 
 [项目首页](../README.md) · [安装文件与操作步骤](../downloads/README.md) · [手工制作教程](production.md) · [松翰构建](../sonix/README.md) · [验证记录](validation.md)
 

@@ -1,4 +1,4 @@
-# V27 安装文件与操作入口
+# V27 免编程夹安装 · 固件下载与操作入口
 
 [项目首页](../README.md) · [维护版源码](../maintenance/README.md) · [完整协议说明](../docs/ch341a-bypass.md)
 
