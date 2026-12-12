@@ -26,6 +26,10 @@ AUTHOR_MEDIA = {
     Path("assets/est666/EST666-01.mot"): "083645901eca2bbb9bca7fd0f51256c791245075179d53ee8bc87358d33b6a8d",
 }
 
+SONIX_BASE = Path("sonix/base/sonix_xt25f16b_backup.bin")
+SONIX_BASE_SHA256 = "f5c4bb2715be3811977e0dc63cbfe7cf1522cb34bbbd367e0e0193468bb5afd7"
+SONIX_BASE_SLOT_SHA256 = "bc59fa000ebb5218902f9fa729b307778ed2b1cb5b2b61d4c62a84a179aa6a15"
+
 
 def inventory():
     if (ROOT / ".git").exists():
@@ -49,6 +53,7 @@ def main() -> int:
                  "firmware/sdkconfig.defaults", "android/app/build.gradle.kts",
                  "docs/production.md", "docs/support.md", "docs/images/wechat-support.jpg",
                  "sonix/tom_ext_v3.c", "sonix/tom_ext.ld", "sonix/build.py",
+                 "sonix/base/README.md", "sonix/base/SHA256SUMS", str(SONIX_BASE),
                  "assets/effects/generate.py", "assets/effects/reference.sha256",
                  "assets/effects/external_eyes.py", "assets/video/generate.py", "assets/voice.md"):
         require(Path(name) in files, f"Missing {name}")
@@ -62,6 +67,14 @@ def main() -> int:
         if item in AUTHOR_MEDIA:
             require(hashlib.sha256(file.read_bytes()).hexdigest() == AUTHOR_MEDIA[item],
                     f"Check the original EST666 asset {item}")
+            continue
+        if item == SONIX_BASE:
+            raw = file.read_bytes()
+            require(len(raw) == 0x200000, "Sonix reference base must be exactly 2 MiB")
+            require(hashlib.sha256(raw).hexdigest() == SONIX_BASE_SHA256,
+                    "Sonix reference base differs from the published original")
+            require(hashlib.sha256(raw[0x80000:0xC0000]).hexdigest() == SONIX_BASE_SLOT_SHA256,
+                    "Sonix reference base does not match the supported original slot")
             continue
         if (len(item.parts) > 1 and item.parts[0] not in SCOPE
                 or EXCLUDED_DIRS.intersection(item.parts) or item.name in EXCLUDED_NAMES
@@ -101,6 +114,8 @@ def main() -> int:
         print("\n".join(errors), file=sys.stderr)
         return 1
     defaults = (ROOT / "firmware/sdkconfig.defaults").read_text()
+    require((ROOT / "sonix/base/SHA256SUMS").read_text() ==
+            f"{SONIX_BASE_SHA256}  {SONIX_BASE.name}\n", "Sonix reference checksum list differs")
     for setting in ("BOARD_TYPE_TALKING_TOM_V27=y", "ESPTOOLPY_FLASHSIZE_8MB=y",
                     "SPIRAM=y", 'PARTITION_TABLE_CUSTOM_FILENAME="partitions/v2/8m.csv"'):
         require("CONFIG_" + setting in defaults.splitlines(), "Missing target setting " + setting)

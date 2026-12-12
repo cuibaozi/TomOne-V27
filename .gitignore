@@ -30,7 +30,7 @@ tom_voice_config.json
 *token*.json
 HANDOFF*.md
 
-# Never ship private lab data, camera originals, firmware dumps or release binaries
+# Keep private lab data, camera originals, other firmware dumps and build outputs local
 factory_reference/
 sonix_sdk/
 sonix_custom/
@@ -74,6 +74,7 @@ firmware/managed_components/
 firmware/main/assets/lang_config.h
 firmware/.cache/
 
-# Only these two original, verified pieces are versioned.
+# Exact exceptions for verified author media and the published Sonix reference base.
 !/assets/est666/EST666.savi
 !/assets/est666/EST666-01.mot
+!/sonix/base/sonix_xt25f16b_backup.bin
