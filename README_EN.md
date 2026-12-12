@@ -4,11 +4,13 @@
 
 TomOne brings voice conversations, animated eyes and moving ears and mouth to a compatible V27 board. The ESP32 handles speech and networking. The second controller drives the displays, audio and motors. Android can pair locally and cast photos or videos to the two displays.
 
-## Install TOMX without a CH341A: verified on one V27
+## Recommended setup: maintenance firmware first, then the full version
 
-**An existing ESP32 OTA connection and the internal SPI link can install TOMX through the original Sonix updater.** This route was used to install TOMX v3.1, TomOne and wake-word assets while keeping the original microphone, speaker and onboard ESP32, with no Flash removal or added wiring.
+**Install ESP32 maintenance firmware without Xiaozhi first, then use it to install TOMX, wake-word assets and the full TomOne application.** Local OTA does not require a Xiaozhi account or cloud activation. The Sonix update uses the internal SPI link and original updater, keeping the onboard ESP32, microphone and speaker without a CH341A.
 
-It requires working ESP32 application OTA, working Sonix SPI communication and a matching original 2 MiB backup. First install a temporary maintenance application in the inactive ESP32 slot, read the actual partitions and save a backup, then use SPI `0x5340 / 0x5341 / 0x5342` to update the second Sonix image. See the [procedure, packet format and recovery limits in Chinese](docs/ch341a-bypass.md). The maintenance application and SPI packaging tools are not included in this source release; `sonix/build.py` produces an image, not an installable SPI update file.
+The sequence is: install maintenance firmware → connect and back up → install TOMX v3.1 → write wake-word assets → install the full application through OTA → activate Xiaozhi and start talking. For the first step, use an existing compatible OTA endpoint, or an initial ESP32 serial flash if the chip is blank or has no OTA. A compatible V27, working Sonix SPI communication, a matching original 2 MiB backup and sufficient actual partitions are required.
+
+**Current availability:** `firmware/` contains the full application with Xiaozhi. The separate maintenance firmware and SPI packaging/install tools are not included in this source release. The existing-OTA route using a local temporary maintenance application was verified on one V27; first-time serial setup and a beginner provisioning interface are not covered by that result. See the [two-stage setup, packet format and recovery limits in Chinese](docs/ch341a-bypass.md).
 
 ![Generated preview of the stage lights](docs/images/sing_starlight_silky.gif)
 

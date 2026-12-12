@@ -2,6 +2,8 @@
 
 面向 ESP32-WROVER-E、8 MB Flash、4 MB PSRAM。项目目录只保留 V27 板级实现及通用依赖。固件的应用名为 `xiaozhi`，设备状态接口报告 `TomOne v1.8.13.26-OTA`，用于与现有客户端对接。该字符串也被现有量产版使用，不能单凭它区分两个构建。请核对构建来源和 SHA-256。
 
+**本目录提供带小智的 TomOne 完整版。** 首次安装推荐[先装不含小智的维护版，再安装完整版](../docs/ch341a-bypass.md)：维护阶段完成联网、TOMX 安装和唤醒资源写入，最后通过应用 OTA 安装本目录生成的 `xiaozhi.bin`。局域网 OTA 不依赖小智云端激活。独立维护版及配套安装工具尚未包含在仓库中。
+
 ## 编译应用
 
 安装 ESP-IDF v6.1.1 和 ESP32 工具链，按[乐鑫入门指南](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/get-started/)激活开发环境。首次解析组件需要网络。从仓库根目录进入仅含 ASCII 字符且无空格的全新源码路径，使用本仓库的 [sdkconfig.defaults](sdkconfig.defaults) 和 [组件锁文件](dependencies.lock)。已有的 `sdkconfig` 会优先于默认配置。
