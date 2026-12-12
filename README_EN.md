@@ -4,6 +4,12 @@
 
 TomOne brings voice conversations, animated eyes and moving ears and mouth to a compatible V27 board. The ESP32 handles speech and networking. The second controller drives the displays, audio and motors. Android can pair locally and cast photos or videos to the two displays.
 
+## Install TOMX without a CH341A: verified on one V27
+
+**An existing ESP32 OTA connection and the internal SPI link can install TOMX through the original Sonix updater.** This route was used to install TOMX v3.1, TomOne and wake-word assets while keeping the original microphone, speaker and onboard ESP32, with no Flash removal or added wiring.
+
+It requires working ESP32 application OTA, working Sonix SPI communication and a matching original 2 MiB backup. First install a temporary maintenance application in the inactive ESP32 slot, read the actual partitions and save a backup, then use SPI `0x5340 / 0x5341 / 0x5342` to update the second Sonix image. See the [procedure, packet format and recovery limits in Chinese](docs/ch341a-bypass.md). The maintenance application and SPI packaging tools are not included in this source release; `sonix/build.py` produces an image, not an installable SPI update file.
+
 ![Generated preview of the stage lights](docs/images/sing_starlight_silky.gif)
 
 ## Production source

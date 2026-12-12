@@ -2,7 +2,15 @@
 
 **一台会听、会说、会眨眼的双屏语音伙伴。** ESP32 负责联网、唤醒和对话，松翰主控负责两块屏幕、收音、声音和机械动作。用安卓伴侣可以切换表情、调节音量，或把相册里的照片和视频投到两只眼睛上。
 
-[手工制作教程](docs/production.md) · [主板对照](hardware/README.md) · [手机端](android/README.md) · [验证记录](docs/validation.md) · [微信打赏](docs/support.md) · [English](README_EN.md)
+[绕过 CH341A](docs/ch341a-bypass.md) · [手工制作教程](docs/production.md) · [主板对照](hardware/README.md) · [手机端](android/README.md) · [验证记录](docs/validation.md) · [微信打赏](docs/support.md) · [English](README_EN.md)
+
+## 无需 CH341A：通过板载 ESP32 安装 TOMX，已实机验证
+
+> **CH341A 一夹上 Flash 就掉线，也可以通过已有的软件升级通道完成 TomOne。** 在一台兼容 V27 上，已经使用 **ESP32 应用 OTA → 板内 SPI → 松翰原厂更新器** 安装 `TOMX v3.1`，随后安装 TomOne 应用和唤醒资源。全程使用原麦、原喇叭和板载 ESP32，没有拆下 Flash、增加麦克风或焊接飞线。
+>
+> **适用前提：ESP32 仍能 OTA、松翰仍能 SPI 通信，并且已有匹配的原厂 2 MiB 备份。** 先把临时维护应用 OTA 到 ESP32 的备用槽，读取真实分区并备份，再用 SPI `0x5340 / 0x5341 / 0x5342` 安装松翰第二镜像。确认 `TOMX v3.1` 后，按现机资源区和应用槽安装配套文件。
+>
+> **查看 [完整流程、升级包格式与恢复边界](docs/ch341a-bypass.md)。** 仓库中的 `sonix/build.py` 生成的是本机镜像；执行这条路线还需要支持松翰固件升级协议的维护应用和封包工具，当前仓库未附这两项工具。2 MiB 整片镜像不能直接当 `.sfw` 上传，ESP32 应用 OTA 也不会自动安装松翰扩展。
 
 <p align="center"><img src="docs/images/sing_starlight_silky.gif" width="512" alt="舞台模式的双屏星光灯效"></p>
 <p align="center"><sub>舞台模式 · 固件素材生成器渲染预览</sub></p>
@@ -13,6 +21,7 @@
 | --- | --- |
 | 已经能对话的 TomOne | [装安卓伴侣](android/README.md)，说“显示配对码”，在应用内扫描左眼。无需重刷机身。 |
 | 已改装的 V27，只更新 ESP32 | 核对原机器的分区和容量，按[教程第 6 节](docs/production.md)使用应用 OTA。保留原配网、松翰和素材。 |
+| CH341A 夹上后掉线，但 ESP32 OTA 和松翰 SPI 正常 | 已有匹配备份时，采用[板内 SPI 安装路线](docs/ch341a-bypass.md)，先安装 TOMX，再安装 ESP32 应用和所需资源。 |
 | 兼容的 V27 新板 | 按[教程](docs/production.md)逐项核对两颗芯片，再做首次写入、配网和双屏测试。 |
 | 只有电脑，想先看效果 | 从[原创素材](assets/README.md)开始。生成动画、编译安卓和 ESP32 均无需连接实机。 |
 
